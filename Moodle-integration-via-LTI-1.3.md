@@ -12,3 +12,14 @@ The following are some instructions for how to add myProse activities to [Moodle
 3. Activate the myProse tool.
 4. For a course, navigate to `More`>`LTI External tools` and enable myProse.
 5. Add a myProse as an activity and click on `Select content` to specify a writing type and which tool to launch.
+
+# Development and testing on localhost
+
+These are mostly some notes on how to access the tool via a dockerized Moodle instance on localhost.  This is mostly used in development to verify deep linking and dynamic registration.
+
+1. Set up [Moodle](https://hub.docker.com/r/bitnami/moodle)
+1. Start the tool: `npm run dev` in `frontend`.
+1. Register the tool as above using `http://localhost:8888/register` for the `Tool URL...`
+2. Before activating, substitute `host.docker.internal` for `localhost` in the `Public keyset` field (e.g.) `http://host.docker.internal:8888/keys`
+3. Enable it in the course settings.
+4. You should be able to add this tool as an activity. 
